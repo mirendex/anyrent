@@ -40,14 +40,19 @@ export const ProfileSidebar = () => {
               `${MENU_ITEM} ${isActive ? 'bg-purple-main text-white' : 'hover:bg-gray-50 text-gray-700'}`
             }
           >
-            <Icon className="h-5 w-5" />
-            {label}
-            {path === '/profile/history' && hasPendingRequests && (
-              <span
-                className="ml-auto w-2.5 h-2.5 rounded-full bg-indicator"
-                role="img"
-                aria-label="There are new requests"
-              />
+            {({ isActive }) => (
+              <>
+                <Icon className="h-5 w-5" />
+                {label}
+                {/* The open page shows the requests itself. */}
+                {path === '/profile/history' && hasPendingRequests && !isActive && (
+                  <span
+                    className="ml-auto w-2.5 h-2.5 rounded-full bg-indicator"
+                    role="img"
+                    aria-label="There are new requests"
+                  />
+                )}
+              </>
             )}
           </NavLink>
         ))}
