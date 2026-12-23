@@ -1,0 +1,113 @@
+# Locations shared by the HTTP and HTTPS servers.
+root /srv/frontend;
+server_tokens off;
+# A new listing is sent together with all of its photos.
+client_max_body_size 50m;
+
+gzip on;
+gzip_vary on;
+gzip_proxied any;
+gzip_types text/plain text/css application/json application/javascript application/xml image/svg+xml;
+
+include /etc/nginx/security_headers.inc;
+include /etc/nginx/csp.inc;
+
+# The browser must notice a new version of the service worker at once.
+location = /sw.js {
+    add_header Cache-Control "no-cache";
+    include /etc/nginx/security_headers.inc;
+}
+
+# File names contain a hash of the content.
+location /assets/ {
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+    include /etc/nginx/security_headers.inc;
+}
+
+# Files of private chats: Django checks the link and asks nginx to send the file (X-Accel-Redirect).
+location /media/chat_attachments/ {
+    internal;
+    alias /srv/media/chat_attachments/;
+    include /etc/nginx/security_headers.inc;
+    add_header Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'" always;
+}
+
+location /media/ {
+    alias /srv/media/;
+    expires 30d;
+    # Uploaded files must never run as a page: only these types are opened, the rest is downloaded.
+    default_type application/octet-stream;
+    types {
+        image/jpeg jpg jpeg;
+        image/png png;
+        image/webp webp;
+        image/gif gif;
+        application/pdf pdf;
+    }
+    include /etc/nginx/security_headers.inc;
+    add_header Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'" always;
+}
+
+location /ws/ {
+    # The address contains the access token.
+    access_log off;
+    limit_conn ws_connections 20;
+    proxy_pass http://backend;
+    include /etc/nginx/proxy_headers.inc;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 1h;
+}
+
+# Everything where a password or a code can be guessed.
+location ~ ^/(api/v1/(token/?$|register/|password/reset/)|${ADMIN_PATH}/) {
+    limit_req zone=auth burst=10 nodelay;
+    proxy_pass http://backend;
+    include /etc/nginx/proxy_headers.inc;
+}
+
+location /api/ {
+    limit_req zone=api burst=50 nodelay;
+    proxy_pass http://backend;
+    include /etc/nginx/proxy_headers.inc;
+}
+
+location /static/ {
+    proxy_pass http://backend;
+    include /etc/nginx/proxy_headers.inc;
+}
+
+# Pages go through Django, which adds the SEO tags to index.html.
+location = / {
+    try_files /nonexistent @pages;
+}
+
+# The service worker saves this page for offline use, so it must not have the tags of any particular page.
+location = /index.html {
+    add_header Cache-Control "no-cache";
+    add_header X-Robots-Tag "noindex";
+    include /etc/nginx/security_headers.inc;
+    include /etc/nginx/csp.inc;
+}
+
+location / {
+    try_files $uri @pages;
+}
+
+location @pages {
+    limit_req zone=api burst=50 nodelay;
+    proxy_pass http://backend;
+    include /etc/nginx/proxy_headers.inc;
+    # The same HTML is good for all visitors. Signed-in users get a fresh one to see their own changes at once.
+    proxy_cache pages;
+    proxy_cache_key $host$request_uri;
+    proxy_cache_valid 200 5m;
+    proxy_cache_valid 404 1m;
+    proxy_cache_bypass $cookie_sessionid $cookie_refresh;
+    proxy_no_cache $cookie_sessionid $cookie_refresh;
+    add_header X-Proxy-Cache $upstream_cache_status;
+    include /etc/nginx/security_headers.inc;
+    include /etc/nginx/csp.inc;
+}

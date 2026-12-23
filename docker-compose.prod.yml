@@ -1,0 +1,11 @@
+# Adds HTTPS for a real domain:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+services:
+  web:
+    ports:
+      - "443:443"
+    volumes:
+      - ./deploy/nginx/https.conf.template:/etc/nginx/templates/https.conf.template:ro
+      - ./deploy/nginx/redirect.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro

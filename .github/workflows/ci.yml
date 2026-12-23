@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: anyrent
+          POSTGRES_PASSWORD: anyrent
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      SECRET_KEY: key-for-the-tests-only-0123456789
+      DEBUG: "True"
+      DATABASE_URL: postgres://anyrent:anyrent@localhost:5432/anyrent
+      NUM_PROXIES: "0"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - name: Install Pango for the PDF agreement
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py test --settings=config.test_settings
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: cp .env.example .env
+      - run: docker compose build
+      - run: docker compose up -d --wait
+      - run: docker compose exec -T backend python manage.py seed_demo
+      - name: The site, the API and the PDF library work
+        run: |
+          curl -fsS http://localhost:8080/ | grep -q 'application/ld+json'
+          curl -fsS http://localhost:8080/product/1 > /dev/null
+          curl -fsS http://localhost:8080/api/v1/public-items/ > /dev/null
+          docker compose exec -T backend python -c "from weasyprint import HTML; assert HTML(string='Rental agreement').write_pdf().startswith(b'%PDF')"
+      - if: failure()
+        run: docker compose logs --tail 200
