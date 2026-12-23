@@ -9,8 +9,8 @@ export default {
         'content-dop': '#5F6961',
         lightMain: '#E6EDE8',
         lightSecondary: '#D3DBD4',
-        indicator: '#f23f42',
-        red: { DEFAULT: '#D84C4C', 50: '#FEE2E2' },
+        indicator: '#CC4141',
+        red: { DEFAULT: '#D84C4C', dark: '#B03636', 50: '#FEE2E2' },
         purple: {
           main: '#8C3FD8',
           light: '#AD77E3',

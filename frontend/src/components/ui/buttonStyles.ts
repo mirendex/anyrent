@@ -12,4 +12,5 @@ export const BUTTON_VARIANTS = {
   outline: 'border-2 border-purple-main text-purple-main hover:bg-purple-main hover:text-white',
   ghost: 'bg-transparent hover:bg-gray-100 text-gray-600 hover:text-gray-900',
   danger: 'bg-red hover:bg-red-700 text-white',
+  dangerSoft: 'bg-red/10 hover:bg-red/20 text-red-dark',
 };

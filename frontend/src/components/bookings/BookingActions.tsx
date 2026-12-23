@@ -42,7 +42,7 @@ export const BookingActions = ({ booking, userId }: { booking: Booking; userId: 
             </Button>
             <Button
               size="sm"
-              variant="danger"
+              variant="dangerSoft"
               icon={X}
               disabled={approve.isPending}
               onClick={() => setOpenModal('reject')}
