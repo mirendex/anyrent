@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* The page does not jump when the scrollbar appears and disappears. */
+    overflow-y: scroll;
+  }
+
+  body {
+    @apply text-content-main;
+  }
+
+  /* Without this Safari on iOS zooms the page in when a field gets the focus. */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Removes the built-in "clear" button. */
+  input[type='search']::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+/* iOS: no "rubber band" effect at the edges of the page. */
+@supports (-webkit-touch-callout: none) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+@layer components {
+  /* The same side margins for the header and for every page. A narrower page adds its own max-w-*. */
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-4 md:px-8;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
