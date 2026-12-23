@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+
+# Backend runtime files
+backend/.env
+backend/media/
+
+backend/staticfiles/
+backend/frontend_build/
+
+# Frontend
+node_modules/
+frontend/dist/
+frontend/.env.local
+
+# Deploy
+.env
+.env.*
+!.env.example
+backups/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

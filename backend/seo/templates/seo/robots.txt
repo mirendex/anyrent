@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /api/
+Disallow: /profile/
+Disallow: /messages
+Disallow: /support
+Disallow: /create
+Disallow: /edit/
+Disallow: /auth
+Disallow: /reset-password
+
+Sitemap: {{ sitemap_url }}

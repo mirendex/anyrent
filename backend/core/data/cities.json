@@ -1,0 +1,122 @@
+[
+  {
+    "name": "New York",
+    "region": "New York",
+    "country": "United States",
+    "districts": [
+      "Astoria",
+      "Bushwick",
+      "Chelsea",
+      "East Village",
+      "Harlem",
+      "Long Island City",
+      "Lower East Side",
+      "Park Slope",
+      "SoHo",
+      "Sunnyside",
+      "Upper East Side",
+      "Upper West Side",
+      "Williamsburg"
+    ]
+  },
+  {
+    "name": "Los Angeles",
+    "region": "California",
+    "country": "United States",
+    "districts": [
+      "Downtown",
+      "Echo Park",
+      "Hollywood",
+      "Koreatown",
+      "Los Feliz",
+      "Silver Lake",
+      "Venice",
+      "Westwood"
+    ]
+  },
+  {
+    "name": "Chicago",
+    "region": "Illinois",
+    "country": "United States",
+    "districts": [
+      "Hyde Park",
+      "Lakeview",
+      "Lincoln Park",
+      "Logan Square",
+      "Pilsen",
+      "River North",
+      "Wicker Park"
+    ]
+  },
+  {
+    "name": "San Francisco",
+    "region": "California",
+    "country": "United States",
+    "districts": [
+      "Bernal Heights",
+      "Hayes Valley",
+      "Inner Sunset",
+      "Mission District",
+      "Noe Valley",
+      "North Beach",
+      "Richmond District",
+      "SoMa"
+    ]
+  },
+  {
+    "name": "Seattle",
+    "region": "Washington",
+    "country": "United States",
+    "districts": [
+      "Ballard",
+      "Belltown",
+      "Capitol Hill",
+      "Fremont",
+      "Green Lake",
+      "Queen Anne",
+      "West Seattle"
+    ]
+  },
+  {
+    "name": "Austin",
+    "region": "Texas",
+    "country": "United States",
+    "districts": [
+      "Clarksville",
+      "Downtown",
+      "East Austin",
+      "Hyde Park",
+      "Mueller",
+      "South Congress",
+      "Zilker"
+    ]
+  },
+  {
+    "name": "Boston",
+    "region": "Massachusetts",
+    "country": "United States",
+    "districts": [
+      "Allston",
+      "Back Bay",
+      "Beacon Hill",
+      "Dorchester",
+      "Fenway",
+      "Jamaica Plain",
+      "South End"
+    ]
+  },
+  {
+    "name": "Denver",
+    "region": "Colorado",
+    "country": "United States",
+    "districts": [
+      "Baker",
+      "Capitol Hill",
+      "Five Points",
+      "Highland",
+      "LoDo",
+      "RiNo",
+      "Washington Park"
+    ]
+  }
+]

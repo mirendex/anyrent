@@ -1,0 +1,13 @@
+<title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+    {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
+    <link rel="canonical" href="{{ page.canonical_url }}">
+    <meta property="og:site_name" content="AnyRent">
+    <meta property="og:type" content="{{ page.og_type }}">
+    <meta property="og:url" content="{{ page.canonical_url }}">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:image" content="{{ image }}">
+    {% if page.og_image_alt %}<meta property="og:image:alt" content="{{ page.og_image_alt }}">{% endif %}
+    {% if schemas_json %}<script id="page-schema-json-ld" type="application/ld+json">{{ schemas_json|safe }}</script>{% endif %}
+    {% if data_json %}<script id="initial-page-data" type="application/json">{{ data_json|safe }}</script>{% endif %}

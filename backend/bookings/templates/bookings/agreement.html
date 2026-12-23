@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rental agreement #{{ booking.id }}</title>
+    <style>
+        @page { size: Letter; margin: 14mm 18mm; }
+        body { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 9pt; line-height: 1.4; color: #222; }
+        h1 { margin: 0 0 4pt; font-size: 18pt; }
+        h2 { margin: 12pt 0 4pt; font-size: 11pt; break-after: avoid; }
+        p { margin: 0 0 6pt; }
+        ul { margin: 0 0 6pt; padding-left: 14pt; }
+        table { width: 100%; margin-bottom: 6pt; border-collapse: collapse; }
+        th, td { padding: 4pt 0; text-align: left; vertical-align: top; border-bottom: 0.5pt solid #ddd; }
+        th { width: 35%; font-weight: normal; color: #555; }
+        .hint { color: #555; font-size: 9pt; }
+        .note { margin: 12pt 0; padding: 8pt 10pt; background: #f4f4f4; }
+        .fill-line { display: inline-block; width: 90pt; border-bottom: 0.5pt solid #555; }
+        .fill-line-full { display: block; height: 14pt; border-bottom: 0.5pt solid #555; }
+        .signatures { display: flex; gap: 40pt; margin-top: 14pt; break-inside: avoid; }
+        .signature-section { flex: 1; }
+        .signature-line-container { margin-top: 18pt; }
+        .signature-line { display: block; border-bottom: 0.5pt solid #333; }
+        .signature-caption { color: #555; font-size: 8pt; }
+        .footer-note { margin-top: 24pt; padding-top: 8pt; border-top: 0.5pt solid #ddd; color: #555; font-size: 8pt; }
+    </style>
+</head>
+<body>
+    <h1>Rental agreement #{{ booking.id }}</h1>
+    <p>{{ item.city.name }}. Date: <span class="fill-line"></span></p>
+    <p class="note">
+        Fill in the blank lines by hand and sign when the item is handed over. Before that, check each other's ID.
+    </p>
+
+    <h2>Owner</h2>
+    <table>
+        <tr><th>Full name</th><td><span class="fill-line-full"></span></td></tr>
+        <tr><th>Phone</th><td>{{ owner_phone }}</td></tr>
+        <tr><th>ID type and number</th><td><span class="fill-line-full"></span></td></tr>
+    </table>
+
+    <h2>Renter</h2>
+    <table>
+        <tr><th>Full name</th><td><span class="fill-line-full"></span></td></tr>
+        <tr><th>Phone</th><td>{{ renter_phone }}</td></tr>
+        <tr><th>ID type and number</th><td><span class="fill-line-full"></span></td></tr>
+    </table>
+
+    <h2>1. The item</h2>
+    <p>The owner agrees to rent the following item to the renter:</p>
+    <table>
+        <tr><th>Name</th><td><strong>{{ item.name }}</strong></td></tr>
+        <tr><th>Category</th><td>{{ item.category.name|default:"" }}{% if item.subcategory %}, {{ item.subcategory.name|lower }}{% endif %}</td></tr>
+        <tr><th>Accessories and manuals</th><td><span class="fill-line-full"></span></td></tr>
+        <tr><th>Condition, including any defects</th><td><span class="fill-line-full"></span><span class="fill-line-full"></span><span class="fill-line-full"></span></td></tr>
+    </table>
+    <p>The owner confirms that the item belongs to them and that nobody else has a claim to it.</p>
+
+    <h2>2. Dates</h2>
+    <p>
+        The rental runs from <strong>{{ booking.start_date|date:"F j, Y" }}</strong> to
+        <strong>{{ booking.end_date|date:"F j, Y" }}</strong>, {{ rental_days }} days, including the first and the last day.
+    </p>
+    <p>Handed over on <span class="fill-line"></span>, to be returned by <span class="fill-line"></span>.</p>
+
+    <h2>3. Price and deposit</h2>
+    <table>
+        <tr>
+            <th>Price for the whole rental</th>
+            <td><strong>{{ total_price }}</strong> ({{ price_per_day }} per day)</td>
+        </tr>
+        <tr><th>Deposit</th><td>{% if deposit %}<strong>{{ deposit }}</strong>{% else %}No deposit{% endif %}</td></tr>
+        <tr><th>Paid</th><td>☐ in cash &nbsp; ☐ electronically</td></tr>
+    </table>
+    {% if deposit %}
+    <p>
+        The owner returns the whole deposit if the item comes back in the condition described in section 1, except for
+        normal wear and tear.
+    </p>
+    {% endif %}
+
+    <h2>4. Responsibilities</h2>
+    <p>The owner hands over a working item and explains how to use it safely.</p>
+    <p>The renter:</p>
+    <ul>
+        <li>uses the item only for its purpose and follows the instructions;</li>
+        <li>does not take it apart, repair or change it, and does not lend it to anyone else;</li>
+        <li>tells the owner about any damage or fault right away;</li>
+        <li>returns the item on time and in the same condition, except for normal wear and tear.</li>
+    </ul>
+    <p>
+        If the item is lost or damaged during the rental, the renter pays for the repair, or for a similar item when a
+        repair is not possible.
+    </p>
+
+    <h2>5. Signatures at the handover</h2>
+    <p>Both parties agree to these terms and confirm the condition of the item and the payment.</p>
+    <div class="signatures">
+        <div class="signature-section">
+            <strong>Owner:</strong>
+            <div class="signature-line-container">
+                <span class="signature-line"></span>
+                <span class="signature-caption">Signature</span>
+            </div>
+            <div class="signature-line-container">
+                <span class="signature-line"></span>
+                <span class="signature-caption">Full name</span>
+            </div>
+        </div>
+        <div class="signature-section">
+            <strong>Renter:</strong>
+            <div class="signature-line-container">
+                <span class="signature-line"></span>
+                <span class="signature-caption">Signature</span>
+            </div>
+            <div class="signature-line-container">
+                <span class="signature-line"></span>
+                <span class="signature-caption">Full name</span>
+            </div>
+        </div>
+    </div>
+
+    <h2>6. Return</h2>
+    <table>
+        <tr><th>Returned on</th><td><span class="fill-line"></span></td></tr>
+        <tr><th>Condition</th><td><span class="fill-line-full"></span><span class="fill-line-full"></span><span class="fill-line-full"></span></td></tr>
+        {% if deposit %}
+        <tr><th>Deducted from the deposit</th><td><span class="fill-line"></span></td></tr>
+        {% endif %}
+    </table>
+    <p>Both parties confirm the return and have no claims against each other, except as noted above.</p>
+    <div class="signatures">
+        <div class="signature-section">
+            <strong>Owner:</strong>
+            <div class="signature-line-container">
+                <span class="signature-line"></span>
+                <span class="signature-caption">Signature</span>
+            </div>
+            <div class="signature-line-container">
+                <span class="signature-line"></span>
+                <span class="signature-caption">Full name</span>
+            </div>
+        </div>
+        <div class="signature-section">
+            <strong>Renter:</strong>
+            <div class="signature-line-container">
+                <span class="signature-line"></span>
+                <span class="signature-caption">Signature</span>
+            </div>
+            <div class="signature-line-container">
+                <span class="signature-line"></span>
+                <span class="signature-caption">Full name</span>
+            </div>
+        </div>
+    </div>
+
+    <p class="footer-note">
+        This is a sample document, not legal advice.
+    </p>
+</body>
+</html>

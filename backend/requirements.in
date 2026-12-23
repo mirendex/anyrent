@@ -1,0 +1,31 @@
+# Direct dependencies. Pinned versions of the whole tree are in requirements.txt:
+#   uv pip compile --no-annotate requirements.in -o requirements.txt
+
+# Django and API
+django
+djangorestframework
+djangorestframework-simplejwt
+django-axes
+django-filter
+django-redis
+dj-database-url
+psycopg2-binary
+python-dotenv
+whitenoise
+
+# WebSockets
+channels
+channels-redis
+daphne
+
+# Images and PDF
+django-imagekit
+pillow
+weasyprint
+
+# Codes, push notifications, geolocation
+pywebpush
+requests
+
+# Texts
+bleach

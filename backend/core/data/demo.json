@@ -1,0 +1,84 @@
+{
+  "users": [
+    {"phone": "12125550101", "joined": "2025-05-14", "first_name": "Ben", "city": "New York", "bio": "I rent out tools and camping gear that would otherwise sit in the closet. Usually online until 10 PM."},
+    {"phone": "12125550102", "joined": "2025-03-02", "first_name": "Anna", "city": "New York", "bio": "Photographer. I keep my gear clean and charged, and I am glad to show you how it works."},
+    {"phone": "12125550103", "joined": "2025-08-21", "first_name": "Marcus", "city": "New York", "bio": "I play in a band on weekends and rent out the instruments in between."},
+    {"phone": "13125550104", "joined": "2026-01-10", "first_name": "Priya", "city": "Chicago", "bio": "Two kids, a full basement and a cargo bike."},
+    {"phone": "13035550105", "joined": "2025-10-05", "first_name": "Leo", "city": "Denver", "bio": "Skis in winter, a kayak in summer."}
+  ],
+  "categories": [
+    {"name": "Tools", "image": "drill", "subcategories": [["Power tools", "drill"], ["Hand tools", "toolbox"], ["Garden and ladders", "garden-tools"]]},
+    {"name": "Sports", "image": "tennis", "subcategories": [["Bikes", "mountain-bike"], ["Water sports", "kayak"], ["Winter sports", "skis"], ["Fitness and games", "tennis"]]},
+    {"name": "Camping and travel", "image": "tent", "subcategories": [["Tents", "tent"], ["Backpacks", "backpack"], ["Fishing", "fishing-rod"], ["Car accessories", "roof-box"]]},
+    {"name": "Cameras and audio", "image": "mirrorless-camera", "subcategories": [["Cameras", "mirrorless-camera"], ["Speakers and headphones", "speaker"], ["Turntables", "turntable"]]},
+    {"name": "Music", "image": "guitar", "subcategories": [["Strings", "guitar"], ["Keyboards", "keyboard"], ["Drums", "drums"]]},
+    {"name": "Kids", "image": "train", "subcategories": [["Toys", "train"], ["Kids' bikes", "balance-bike"]]}
+  ],
+  "items": [
+    {"id": "dumbbells", "owner": 3, "name": "Pair of dumbbells, 25 lb each", "subcategory": "Fitness and games", "images": ["dumbbells"], "price": [6, 38, 100], "deposit": null, "district": "Logan Square", "description": "Hex dumbbells with a steel grip. They don't roll or scratch the floor."},
+    {"id": "train", "owner": 3, "name": "Wooden train set", "subcategory": "Toys", "images": ["train"], "price": [5, 32, 85], "deposit": null, "district": "Logan Square", "description": "A locomotive, two cars and 30 pieces of track. Great for a visit from the grandkids."},
+    {"id": "balance-bike", "owner": 3, "name": "Wooden balance bike", "subcategory": "Kids' bikes", "images": ["balance-bike"], "price": [7, 45, 115], "deposit": null, "district": "Logan Square", "description": "For children from two to four. The seat has three positions."},
+    {"id": "cargo-bike", "owner": 3, "name": "Cargo bike", "subcategory": "Bikes", "images": ["cargo-bike"], "price": [40, 255, null], "deposit": 250, "district": "Logan Square", "description": "Carries two kids or a week of groceries. A rain cover and a strong lock are included."},
+    {"id": "rowing-boat", "owner": 4, "name": "Rowboat", "subcategory": "Water sports", "images": ["rowing-boat"], "price": [50, 320, null], "deposit": 200, "district": null, "description": "Seats four. Comes with oars and four life jackets. I can meet you at the lake."},
+    {"id": "skis", "owner": 4, "name": "Cross-country skis with poles", "subcategory": "Winter sports", "images": ["skis"], "price": [18, 115, null], "deposit": 60, "district": "Highland", "description": "Classic wooden skis, 6'5\" long, with poles. Boots are not included."},
+    {"id": "garden-tools", "owner": 0, "name": "Spade and garden fork", "subcategory": "Garden and ladders", "images": ["garden-tools"], "price": [6, 38, null], "deposit": null, "district": "Astoria", "description": "Wooden handles, cleaned and sharpened every spring."},
+    {"id": "wrenches", "owner": 0, "name": "Wrench set, 12 pieces", "subcategory": "Hand tools", "images": ["wrenches"], "price": [7, 45, null], "deposit": null, "district": "Astoria", "description": "Sizes from 6 to 19 mm plus a ratchet, in a plastic case. The set is complete."},
+    {"id": "golf", "owner": 1, "name": "Golf club set", "subcategory": "Fitness and games", "images": ["golf"], "price": [25, 160, null], "deposit": 150, "district": "Chelsea", "description": "A driver, five irons and a putter in a light bag. Right-handed."},
+    {"id": "headphones", "owner": 2, "name": "Studio headphones", "subcategory": "Speakers and headphones", "images": ["headphones"], "price": [9, 58, null], "deposit": 50, "district": "Williamsburg", "description": "Closed-back, 10-foot cable and an adapter for a phone. I change the ear pads every year."},
+    {"id": "violin", "owner": 2, "name": "Violin and bow", "subcategory": "Strings", "images": ["violin"], "price": [15, 95, 245], "deposit": 150, "district": "Williamsburg", "description": "Full size, set up last month. Comes with a bow, a hard case and rosin."},
+    {"id": "film-camera", "owner": 1, "name": "35mm film camera", "subcategory": "Cameras", "images": ["film-camera"], "price": [15, 95, null], "deposit": 100, "district": "Chelsea", "description": "Fully mechanical, with a 50mm lens. The first roll of film is on me."},
+    {"id": "road-bike", "owner": 4, "name": "Road bike", "subcategory": "Bikes", "images": ["road-bike"], "price": [28, 180, 470], "deposit": 200, "district": "Highland", "description": "Aluminum frame, size M, 22 gears. A helmet and a pump are included."},
+    {"id": "fishing-rod", "owner": 0, "name": "Fishing rod and reel", "subcategory": "Fishing", "images": ["fishing-rod"], "price": [8, 51, null], "deposit": 30, "district": "Astoria", "description": "A 7-foot spinning rod, a reel with new line and a small box of lures."},
+    {"id": "drums", "owner": 2, "name": "Five-piece drum kit", "subcategory": "Drums", "images": ["drums"], "price": [45, 290, 755], "deposit": 300, "district": "Williamsburg", "description": "Three toms, a snare, a bass drum and cymbals with stands. Best picked up by car."},
+    {"id": "skates", "owner": 1, "name": "Ice skates, size 8", "subcategory": "Winter sports", "images": ["skates"], "price": [8, 51, null], "deposit": null, "district": "Chelsea", "description": "White leather, sharpened this month, with new laces."},
+    {"id": "roof-box", "owner": 0, "name": "Roof box, 14 cubic feet", "subcategory": "Car accessories", "images": ["roof-box"], "price": [15, 95, 245], "deposit": 80, "district": "Astoria", "description": "Fits most roof racks and takes skis up to 6 feet. I'll help you mount it."},
+    {"id": "mountain-bike", "owner": 1, "name": "Mountain bike", "subcategory": "Bikes", "images": ["mountain-bike"], "price": [30, 190, 495], "deposit": 200, "district": "Chelsea", "description": "29-inch wheels, front suspension and disc brakes. Suits riders from 5'6\" to 6 feet."},
+    {"id": "ladder", "owner": 0, "name": "Wooden ladder, 10 feet", "subcategory": "Garden and ladders", "images": ["ladder"], "price": [8, 51, null], "deposit": null, "district": "Astoria", "description": "Light enough for one person. Holds up to 250 lb."},
+    {"id": "speaker", "owner": 2, "name": "Portable speaker", "subcategory": "Speakers and headphones", "images": ["speaker"], "price": [12, 75, null], "deposit": 40, "district": "Williamsburg", "description": "12-hour battery life. Loud enough for a picnic or a small party."},
+    {"id": "keyboard", "owner": 2, "name": "Digital keyboard with a stand", "subcategory": "Keyboards", "images": ["keyboard"], "price": [25, 160, 415], "deposit": 150, "district": "Williamsburg", "description": "61 keys, a folding stand, a pedal and a power adapter. Works with headphones."},
+    {"id": "kayak", "owner": 4, "name": "Touring kayak", "subcategory": "Water sports", "images": ["kayak"], "price": [45, 290, null], "deposit": 200, "district": "Highland", "description": "One seat, 16 feet long. A paddle, a life jacket and roof straps are included."},
+    {"id": "toolbox", "owner": 0, "name": "Toolbox with hand tools", "subcategory": "Hand tools", "images": ["toolbox", "hand-tools"], "price": [8, 51, null], "deposit": null, "district": "Astoria", "description": "Hammers, pliers, screwdrivers and a tape measure. Enough to put together furniture or fix a door."},
+    {"id": "backpack", "owner": 0, "name": "Hiking backpack, 60 L", "subcategory": "Backpacks", "images": ["backpack"], "price": [10, 65, 170], "deposit": 50, "district": "Astoria", "description": "Strong canvas, a wide hip belt and a rain cover. Comfortable for three to five days."},
+    {"id": "turntable", "owner": 2, "name": "Turntable", "subcategory": "Turntables", "images": ["turntable", "turntable-close"], "price": [20, 130, 340], "deposit": 120, "district": "Williamsburg", "description": "Belt drive, a new needle and a dust cover. You only need speakers with a line input. I can lend you a few records too."},
+    {"id": "guitar", "owner": 2, "name": "Acoustic guitar", "subcategory": "Strings", "images": ["guitar"], "price": [14, 90, 235], "deposit": 120, "district": "Williamsburg", "description": "New strings, a gig bag, a capo and a tuner. Warm sound, good for small rooms."},
+    {"id": "city-bike", "owner": 1, "name": "City bike with a basket", "subcategory": "Bikes", "images": ["city-bike"], "price": [18, 115, 300], "deposit": 120, "district": "Chelsea", "description": "Three gears, lights and a wicker basket. A helmet and a lock are included."},
+    {"id": "drill", "owner": 0, "name": "Cordless drill", "subcategory": "Power tools", "images": ["drill"], "price": [12, 75, null], "deposit": 60, "district": "Astoria", "description": "18 V drill with two batteries, a charger and a set of bits. Handles furniture, shelves and small repairs."},
+    {"id": "tent", "owner": 0, "name": "Three-person tent", "subcategory": "Tents", "images": ["tent"], "price": [18, 115, 300], "deposit": 80, "district": "Astoria", "description": "Double-wall, 7 lb, with room for backpacks at the entrance. I dry it and check the seams after every trip."},
+    {"id": "camera", "owner": 1, "name": "Mirrorless camera with 35mm lens", "subcategory": "Cameras", "images": ["mirrorless-camera"], "price": [45, 290, null], "deposit": 400, "district": "Chelsea", "description": "Comes with two batteries, a charger and a 64 GB card. I can show you the main settings when we meet."}
+  ],
+  "bookings": [
+    {"item": "drill", "renter": 1, "start": -40, "days": 3, "status": "completed", "reviews": [[5, "The drill was charged and very clean. Ben also showed me how to change the bits."], [5, "Came back on time and in the same condition."]]},
+    {"item": "tent", "renter": 2, "start": -34, "days": 4, "status": "completed", "reviews": [[5, "We stayed dry through a whole night of rain. Easy to set up."], [5, "Dried the tent before returning it. Would rent to Marcus again."]]},
+    {"item": "tent", "renter": 1, "start": -20, "days": 3, "status": "completed", "reviews": [[4, "Good tent and quick replies. One stake was missing, but Ben gave me a discount."], [5, "Everything was fine, thank you!"]]},
+    {"item": "backpack", "renter": 2, "start": -16, "days": 5, "status": "completed", "reviews": [[5, "Fits a lot and sits well on the hips."], [5, "No problems at all. Welcome back anytime."]]},
+    {"item": "camera", "renter": 0, "start": -28, "days": 2, "status": "completed", "reviews": [[5, "Great camera for a family event. Anna explained the settings in ten minutes."], [5, "Careful with the gear and easy to talk to."]]},
+    {"item": "camera", "renter": 2, "start": -12, "days": 1, "status": "completed", "reviews": [[5, "Sharp photos of our concert, both batteries were full."], [4, "Returned it an hour late, but let me know in advance."]]},
+    {"item": "guitar", "renter": 0, "start": -9, "days": 6, "status": "completed", "reviews": [[5, "Lovely sound. It was in tune when I picked it up."], [5, "Took good care of the guitar."]]},
+    {"item": "speaker", "renter": 1, "start": -6, "days": 1, "status": "completed", "reviews": [[4, "Loud and simple. A bit heavy to carry on the subway."], [5, "Quick pickup, quick return."]]},
+    {"item": "city-bike", "renter": 0, "start": -1, "days": 4, "status": "approved"},
+    {"item": "toolbox", "renter": 2, "start": -2, "days": 5, "status": "approved"},
+    {"item": "backpack", "renter": 1, "start": 6, "days": 4, "status": "approved"},
+    {"item": "guitar", "renter": 0, "start": 12, "days": 1, "status": "approved"},
+    {"item": "camera", "renter": 0, "start": 5, "days": 3, "status": "pending"},
+    {"item": "tent", "renter": 2, "start": 9, "days": 3, "status": "pending"},
+    {"item": "drill", "renter": 1, "start": 3, "days": 1, "status": "pending"}
+  ],
+  "chats": [
+    {"item": "guitar", "visitor": 0, "days_ago": 2, "time": "17:20", "messages": [[0, "Hi Marcus! Can I take the guitar again for two days?"], [1, "Sure, it's available. I'll put new strings on it before then."], [0, "Perfect, thank you!"]]},
+    {"item": "tent", "visitor": 2, "days_ago": 2, "time": "12:05", "messages": [[0, "Hi again! We want to take the tent out in the cold this time. Is it warm enough?"], [1, "It's fine down to freezing, but bring warm sleeping bags. I can lend you a ground sheet too."], [0, "That would be great. I've sent a request."]]},
+    {"item": "drill", "visitor": 1, "days_ago": 1, "time": "09:40", "messages": [[0, "Hi Ben, I need the drill again, just for two days this time."], [1, "Hi Anna! No problem, I'll charge it."]]},
+    {"item": "camera", "visitor": 0, "days_ago": 1, "time": "18:10", "messages": [[0, "Hi Anna! Is the camera available next week? My sister is getting married."], [1, "Hi Ben! Congrats to your sister! Yes, it is."], [0, "Great, I've sent a request. Is the 35mm lens good in low light?"], [1, "Yes, it's a fast lens, you won't need a flash. Both batteries will be charged."], [0, "Can I pick it up in the evening?"], [1, "Sure, I'm home after 6 PM."]]}
+  ],
+  "faq": [
+    {"name": "For renters", "items": [
+      ["How do I rent something?", "<p>Open a listing, pick the dates in the calendar and send a request. The owner approves it or suggests other dates in the chat.</p>"],
+      ["How do I pay?", "<p>You pay the owner directly when you pick up the item. AnyRent doesn't take payments.</p>"],
+      ["What is the deposit for?", "<p>It covers possible damage. You get it back when you return the item in the same condition.</p>"]
+    ]},
+    {"name": "For owners", "items": [
+      ["How much does a listing cost?", "<p>Nothing. There's no commission either.</p>"],
+      ["Do I need an agreement?", "<p>We recommend signing one. After you approve a request, you can download a ready PDF from the booking.</p>"],
+      ["Can I block some dates?", "<p>Yes. Open your listing for editing and mark the days when the item isn't available.</p>"]
+    ]}
+  ]
+}
