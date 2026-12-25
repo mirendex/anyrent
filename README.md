@@ -20,6 +20,20 @@
 
 ## What it does
 
+<img align="right" width="360" src="docs/screenshots/listing-check.webp" alt="Ben lists a drill. The AI check finds a phone number in the photo and hides the listing. Ben replaces the photo, the check passes and the listing is public.">
+
+### AI checks every new listing
+
+The phone number here is written on the photo, not in the text. The model reads it, and the listing stays hidden until the owner fixes it.
+
+The owner sees what is wrong and where, and can ask a moderator if the check is mistaken.
+
+In a test on 72 listings the check stopped 98% of the bad ones and, by mistake, 2% of the good ones. See [how it decides](#the-check-of-new-listings) and [what it missed](#how-well-it-works).
+
+Recorded on a local copy with demo data. The answers are real: this is what Claude Haiku 5.5 said about these two listings in the test, played back.
+
+<br clear="all">
+
 <img align="right" width="450" src="docs/screenshots/catalog.webp" alt="Catalog with filters">
 
 ### Find an item
@@ -58,13 +72,11 @@ Notifications come in the app and as browser push messages, even when the site i
 
 <br clear="all">
 
-<img align="right" width="450" src="docs/screenshots/my-listings.webp" alt="Listings of an owner, one of them needs a change">
+<img align="right" width="450" src="docs/screenshots/my-listings.webp" alt="Listings of an owner with a menu: edit, unpublish, blocked dates">
 
 ### Rent out your own things
 
 A listing has up to 20 photos, sorted by dragging, with a daily, weekly and monthly price. The owner can block dates and hide the listing at any time.
-
-An AI check reads the text and looks at the photos before a listing becomes public. If something is wrong, the owner sees what to change or asks a moderator.
 
 <br clear="all">
 
