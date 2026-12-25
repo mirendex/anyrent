@@ -20,7 +20,7 @@
 
 ## What it does
 
-<img align="right" width="360" src="docs/screenshots/listing-check.webp" alt="Ben lists a drill. The AI check finds a phone number in the photo and hides the listing. Ben replaces the photo, the check passes and the listing is public.">
+<img align="right" width="400" src="docs/screenshots/listing-check.webp" alt="Ben lists a drill. The AI check finds a phone number in the photo and hides the listing. Ben replaces the photo, the check passes and the listing is public.">
 
 ### AI checks every new listing
 
