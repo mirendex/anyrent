@@ -226,3 +226,19 @@ def notify_review_published(review):
         f'{review.reviewee.display_name} and other users can see it now.',
         related=('review', review.pk), url=f'/public-profiles/{review.reviewee_id}', review_id=review.pk,
     )
+
+
+# --- Listings ---
+
+def notify_listing_needs_changes(item, reason):
+    create_notification(
+        item.owner, Type.LISTING, f'Your listing needs a change: {item.name}', reason,
+        related=('item', item.pk), url=f'/edit/{item.pk}', item_id=item.pk,
+    )
+
+
+def notify_listing_published(item):
+    create_notification(
+        item.owner, Type.LISTING, f'Your listing is published: {item.name}', 'We looked at it, and everything is fine.',
+        related=('item', item.pk), url=f'/product/{item.pk}', item_id=item.pk,
+    )

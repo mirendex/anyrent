@@ -11,6 +11,6 @@ ignore = [
 
 [tool.ruff.lint.isort]
 known-first-party = [
-    "bookings", "config", "core", "faq", "items", "messaging", "notifications", "reviews", "seo", "users",
+    "bookings", "config", "core", "faq", "items", "messaging", "moderation", "notifications", "reviews", "seo", "users",
     "webpush", "wishlist",
 ]

@@ -5,11 +5,14 @@ from core.media import media_url
 from core.models import City, District
 from core.serializers import CitySerializer, DistrictSerializer
 from core.validators import validate_image_upload
+from moderation.models import ListingCheck
+from moderation.serializers import ListingCheckSerializer
 
 from .fields import DateRangeListField
 from .models import Category, Item, ItemImage, Subcategory, UnavailablePeriod
 
 MAX_PRICE_PER_DAY = 5_000_000
+MAX_DESCRIPTION_LENGTH = 5000
 # A rental ends later than it starts, and both days count.
 MIN_RENTAL_DAYS = 2
 
@@ -88,6 +91,7 @@ class ItemSerializer(serializers.ModelSerializer):
     district_id = serializers.PrimaryKeyRelatedField(
         queryset=District.objects.all(), source='district', write_only=True, required=False, allow_null=True,
     )
+    description = serializers.CharField(max_length=MAX_DESCRIPTION_LENGTH)
     price_per_day = serializers.IntegerField(min_value=1, max_value=MAX_PRICE_PER_DAY)
     images = ItemImageSerializer(many=True, read_only=True)
     unavailable_periods = DateRangeListField(write_only=True, required=False)
@@ -104,7 +108,7 @@ class ItemSerializer(serializers.ModelSerializer):
             'views', 'created_at', 'is_published', 'images',
             'unavailable_periods', 'owner_unavailable_periods', 'booking_requests_info',
         ]
-        # Publication is changed by a separate action, see ItemViewSet.toggle_publish.
+        # Publication is changed by separate actions, see MyItemViewSet.
         read_only_fields = ['owner', 'views', 'is_published']
 
     def validate(self, attrs):
@@ -134,3 +138,19 @@ class ItemSerializer(serializers.ModelSerializer):
                 {'max_rent_duration': ["The maximum must be at least two days and no shorter than the minimum."]},
             )
         return attrs
+
+
+class OwnItemSerializer(ItemSerializer):
+    """The same listing with the state of its check, which nobody but the owner gets."""
+
+    check = serializers.SerializerMethodField()
+
+    class Meta(ItemSerializer.Meta):
+        fields = [*ItemSerializer.Meta.fields, 'check']
+
+    def get_check(self, item):
+        """None when the listing is public or nobody asked to publish it."""
+        if item.is_published or self.context['request'].user.pk != item.owner_id:
+            return None
+        check = next((check for check in item.current_checks if check.status != ListingCheck.Status.PASSED), None)
+        return check and ListingCheckSerializer(check).data

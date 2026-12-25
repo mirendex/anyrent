@@ -29,3 +29,6 @@ requests
 
 # Texts
 bleach
+
+# AI check of listings
+anthropic

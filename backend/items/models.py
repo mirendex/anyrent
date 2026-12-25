@@ -82,6 +82,14 @@ class ItemQuerySet(models.QuerySet):
             ),
         )
 
+    def with_check(self):
+        """Load the check that OwnItemSerializer shows to the owner."""
+        from moderation.models import ListingCheck
+
+        return self.prefetch_related(
+            models.Prefetch('checks', queryset=ListingCheck.objects.filter(is_current=True), to_attr='current_checks'),
+        )
+
 
 class Item(models.Model):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='items')
@@ -99,7 +107,8 @@ class Item(models.Model):
     district = models.ForeignKey(District, on_delete=models.SET_NULL, null=True, blank=True, related_name='items')
     min_rent_duration = models.PositiveIntegerField(default=1)
     max_rent_duration = models.PositiveIntegerField(null=True, blank=True)
-    is_published = models.BooleanField(default=True)
+    # Changed only by moderation.services, after a check.
+    is_published = models.BooleanField(default=False)
     views = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     search_vector = SearchVectorField(null=True, editable=False)

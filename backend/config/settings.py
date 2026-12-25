@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'core',
     'users',
     'items',
+    'moderation',
     'bookings',
     'messaging',
     'reviews',
@@ -184,6 +185,7 @@ REST_FRAMEWORK = {
         'password_reset_verify': '15/hour',
         'login': '60/hour',
         'token_refresh': '600/hour',
+        'publish': '60/hour',
     },
 }
 
@@ -225,6 +227,11 @@ TWILIO_ACCOUNT_SID = os.getenv('TWILIO_ACCOUNT_SID')
 TWILIO_AUTH_TOKEN = os.getenv('TWILIO_AUTH_TOKEN')
 # The number that the messages are sent from, for example +12125550100.
 TWILIO_FROM = os.getenv('TWILIO_FROM')
+
+# AI check of listings before publication. Without a key every listing waits for a person in the admin.
+ANTHROPIC_API_KEY = os.getenv('ANTHROPIC_API_KEY')
+LISTING_CHECK_MODEL = os.getenv('LISTING_CHECK_MODEL') or 'claude-haiku-5-5'
+LISTING_CHECK_EFFORT = os.getenv('LISTING_CHECK_EFFORT') or 'medium'
 
 WEBPUSH_VAPID_PUBLIC_KEY = os.getenv('VAPID_PUBLIC_KEY')
 WEBPUSH_VAPID_PRIVATE_KEY = os.getenv('VAPID_PRIVATE_KEY')

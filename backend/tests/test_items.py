@@ -145,7 +145,7 @@ class MyItemTests(ApiTestCase):
         ), format='multipart')
         self.assertEqual(response.status_code, 201, response.data)
         self.assertEqual(response.data['owner'], self.owner.pk)
-        self.assertTrue(response.data['is_published'])
+        self.assertEqual((response.data['is_published'], response.data['check']['status']), (False, 'checking'))
         self.assertEqual([image['order'] for image in response.data['images']], [0, 1])
         self.assertEqual(
             [dict(period) for period in response.data['owner_unavailable_periods']],
@@ -210,17 +210,12 @@ class MyItemTests(ApiTestCase):
         self.assertIsNone(item.price_per_week)
         self.assertIsNone(item.deposit)
 
-    def test_toggle_publish(self):
-        item = make_item(self.owner)
-        self.assertFalse(self.client.patch(f'{self.url}{item.pk}/toggle_publish/').data['is_published'])
-        self.assertTrue(self.client.patch(f'{self.url}{item.pk}/toggle_publish/').data['is_published'])
-
     def test_foreign_items_are_out_of_reach(self):
         item = make_item(make_user())
         url = f'{self.url}{item.pk}/'
         self.assertEqual(self.client.get(self.url).data, [])
         self.assertEqual(self.client.patch(url, {'name': 'Mine'}).status_code, 404)
-        self.assertEqual(self.client.patch(f'{url}toggle_publish/').status_code, 404)
+        self.assertEqual(self.client.post(f'{url}publish/').status_code, 404)
         self.assertEqual(self.client.post(f'{url}images/', {'image': image_file()}).status_code, 404)
 
     def test_items_cannot_be_deleted(self):

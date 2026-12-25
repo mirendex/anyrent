@@ -1,0 +1,10 @@
+{% extends "admin/change_form.html" %}
+
+{% block submit_buttons_bottom %}
+  {% if can_decide %}
+    <div class="submit-row">
+      <input type="submit" value="Publish" class="default" name="_publish">
+      <input type="submit" value="Return to the owner" name="_return">
+    </div>
+  {% endif %}
+{% endblock %}

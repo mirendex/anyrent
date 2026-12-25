@@ -17,6 +17,9 @@ from core.models import City, District
 from faq.models import FAQCategory, FAQItem
 from items.models import Category, Item, ItemImage, Subcategory
 from messaging.models import Chat, Message
+from moderation.findings import Finding, FindingType, Report
+from moderation.models import ListingCheck
+from moderation.services import get_fingerprint
 from notifications.models import Notification
 from notifications.services import notify_booking, notify_new_message
 from reviews.models import Review
@@ -93,12 +96,19 @@ class Command(BaseCommand):
             price_per_month=price_per_month,
             deposit=data['deposit'],
             city=city,
-            views=views,
+            views=0 if 'check' in data else views,
+            is_published='check' not in data,
             district=District.objects.filter(city=city, name=data['district']).first(),
         )
         for order, name in enumerate(data['images']):
             with self.open_image(name) as image:
                 ItemImage.objects.create(item=item, image=image, order=order)
+        if 'check' in data:
+            findings = [Finding(FindingType(kind), detail) for kind, detail in data['check']['findings']]
+            ListingCheck.objects.create(
+                item=item, fingerprint=get_fingerprint(item), status=data['check']['status'],
+                findings=Report(findings).findings_as_json(),
+            )
         return item
 
     def create_faq(self, categories):

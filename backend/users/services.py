@@ -13,6 +13,7 @@ from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, Ou
 from bookings.models import BookingRequest
 from core.consumers import close_connections
 from core.exceptions import DomainError
+from moderation.services import content_changed
 from notifications.models import Notification
 from notifications.services import notify_booking_cancelled_by_system
 
@@ -130,6 +131,8 @@ def delete_account(user):
             'active_rental',
         )
 
+    # The same order of locks as at the end of a listing check: the listing first, then its owner.
+    items = list(user.items.select_for_update().order_by('pk'))
     now = timezone.now()
     user.is_active = False
     user.deleted_at = now
@@ -145,7 +148,8 @@ def delete_account(user):
     profile.profile_picture = None
     profile.save()
 
-    user.items.filter(is_published=True).update(is_published=False)
+    for item in items:
+        content_changed(item)
     # They contain the name of the user.
     Notification.objects.filter(sender=user).delete()
     _cancel_active_bookings(user)

@@ -10,7 +10,7 @@ from core.models import City
 from core.text import count, format_price
 from items.filters import ItemFilter
 from items.models import Category, Item, Subcategory
-from items.serializers import ItemSerializer
+from items.serializers import ItemSerializer, OwnItemSerializer
 from items.views import ItemPagination
 from users.models import CustomUser
 from users.serializers import PublicUserProfileSerializer
@@ -63,7 +63,7 @@ def product(request, pk):
 
     published = item.reviews.filter(status='published')
     rating = published.aggregate(average=Avg('rating'), count=Count('id'))
-    data = ItemSerializer(item, context={'request': request}).data
+    data = OwnItemSerializer(item, context={'request': request}).data
     images = [absolute_url(image['large_url']) for image in data['images'] if image['large_url']]
     url = absolute_url(f'/product/{item.pk}/')
     deposit = f'Deposit: {format_price(item.deposit)}.' if item.deposit else 'No deposit.'

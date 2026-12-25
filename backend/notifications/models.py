@@ -12,6 +12,7 @@ class Notification(models.Model):
         BOOKING_COMPLETED = 'booking_completed', "Booking completed"
         BOOKING_EXPIRED = 'booking_expired', "Booking expired"
         REVIEW = 'review', "Review"
+        LISTING = 'listing', "Listing check"
         SYSTEM = 'system', "System notification"
 
     recipient = models.ForeignKey(

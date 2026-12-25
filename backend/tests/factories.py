@@ -42,6 +42,7 @@ def make_item(owner, name='Mountain bike', **kwargs):
         kwargs['subcategory'] = Subcategory.objects.get_or_create(name='Bikes', category=kwargs['category'])[0]
     kwargs.setdefault('description', 'Description')
     kwargs.setdefault('price_per_day', 500)
+    kwargs.setdefault('is_published', True)
     return Item.objects.create(owner=owner, name=name, **kwargs)
 
 

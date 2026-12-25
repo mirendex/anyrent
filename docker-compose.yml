@@ -45,13 +45,15 @@ services:
       retries: 20
     restart: unless-stopped
 
-  # Closes unanswered requests and forgotten rentals, publishes reviews, deletes expired sessions and tokens.
+  # Closes unanswered requests and forgotten rentals, publishes reviews, repeats interrupted listing checks,
+  # deletes expired sessions and tokens.
   scheduler:
     image: anyrent-backend
     command: >
       sh -c "while true; do
       python manage.py update_bookings;
       python manage.py publish_reviews;
+      python manage.py finish_listing_checks;
       python manage.py clearsessions;
       python manage.py flushexpiredtokens;
       sleep 3600;
