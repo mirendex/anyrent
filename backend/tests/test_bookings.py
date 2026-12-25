@@ -1,10 +1,16 @@
+import time
+from concurrent.futures import ThreadPoolExecutor
 from io import StringIO
+from unittest.mock import patch
 
 from django.core.management import call_command
-from django.test import SimpleTestCase
+from django.db import connection
+from django.test import SimpleTestCase, TransactionTestCase
 
+from bookings import services
 from bookings.models import BookingRequest
 from bookings.pricing import calculate_price
+from core.exceptions import DomainError
 from items.models import Item, UnavailablePeriod
 from notifications.models import Notification
 
@@ -186,6 +192,38 @@ class BookingListTests(BookingTestCase):
                 booking = make_booking(self.renter, self.item, status=status)
                 response = self.client.get(f'{self.url}{booking.pk}/download_agreement/')
                 self.assertEqual((response.status_code, response.data['code']), (403, 'agreement_unavailable'))
+
+
+class SimultaneousApprovalTests(TransactionTestCase):
+    """Threads need committed data, so this is not an ApiTestCase."""
+
+    def test_only_one_of_two_overlapping_requests_is_approved(self):
+        owner = make_user('Ben')
+        item = make_item(owner)
+        requests = [make_booking(make_user(), item, 5, 7), make_booking(make_user(), item, 7, 9)]
+        check = services._check_can_be_approved
+
+        def slow_check(booking):
+            check(booking)
+            time.sleep(0.3)  # long enough for the other approval to pass its own check
+
+        def approve(booking):
+            try:
+                return services.change_status(booking.pk, owner, Status.APPROVED).status
+            except DomainError as error:
+                return error.code
+            finally:
+                connection.close()
+
+        with (
+            patch('notifications.services._send_push'),
+            patch.object(services, '_check_can_be_approved', slow_check),
+            ThreadPoolExecutor(2) as pool,
+        ):
+            results = list(pool.map(approve, requests))
+
+        self.assertCountEqual(results, ['approved', 'booking_conflict_on_approve'])
+        self.assertEqual(BookingRequest.objects.filter(status=Status.APPROVED).count(), 1)
 
 
 class UpdateBookingsTests(BookingTestCase):
