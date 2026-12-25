@@ -12,6 +12,7 @@ import { useCurrentUser } from '../stores/authStore';
 import type { Notification, Page } from '../types';
 import { BOOKINGS_KEY } from './useBookings';
 import { CHATS_KEY } from './useChats';
+import { itemKeys } from './useItems';
 
 const PAGE_SIZE = 20;
 const NOTIFICATIONS_KEY = ['notifications'];
@@ -40,6 +41,8 @@ export const useNotificationSocket = () => {
           queryClient.invalidateQueries({ queryKey: CHATS_KEY });
         } else if (type.startsWith('booking')) {
           queryClient.invalidateQueries({ queryKey: BOOKINGS_KEY });
+        } else if (type === 'listing') {
+          queryClient.invalidateQueries({ queryKey: itemKeys.all });
         }
       },
     });

@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { Archive, ArrowLeft, MapPin } from 'lucide-react';
+import { CheckNotice } from '../components/listings/CheckNotice';
 import { BookingPanel } from '../components/product/BookingPanel';
 import { MobileBookingBar } from '../components/product/MobileBookingBar';
 import { OwnerInfo } from '../components/product/OwnerInfo';
@@ -67,7 +68,8 @@ const Product = ({ item }: { item: Item }) => {
 
         <div className="contents md:block md:min-w-0 md:space-y-6">
           <Card className="order-1 -mt-4 rounded-t-none p-4 md:mt-0 md:rounded-t-[30px] md:p-6">
-            {!item.is_published && (
+            <CheckNotice item={item} className="mb-4" />
+            {!item.is_published && !item.check && (
               <p className="mb-4 flex items-center gap-2 rounded-2xl bg-gray-100 px-4 py-3 text-sm text-gray-600">
                 <Archive className="h-5 w-5 flex-shrink-0" />
                 This listing is unpublished. Only you can see it.

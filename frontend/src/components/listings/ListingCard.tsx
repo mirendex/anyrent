@@ -2,13 +2,15 @@ import { useState } from 'react';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Archive, CalendarDays, Edit2, Loader2, MoreVertical, Upload } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useToggleItemPublication } from '../../hooks/useItems';
+import { useItemPublication } from '../../hooks/useItems';
 import type { Item } from '../../types';
 import { formatCount } from '../../utils/pluralize';
 import { formatPrice } from '../../utils/rentalPrice';
 import { ErrorMessage } from '../ui/ErrorMessage';
 import { ItemThumbnail } from '../ui/ItemThumbnail';
 import { BlockedDatesModal } from './BlockedDatesModal';
+import { CheckNotice } from './CheckNotice';
+import { ListingStatusBadge } from './ListingStatusBadge';
 
 const MENU_ITEM_STYLE = `flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm text-gray-900
   data-[focus]:bg-purple-50 data-[focus]:text-purple-700`;
@@ -16,8 +18,10 @@ const MENU_ITEM_STYLE = `flex w-full items-center gap-2 rounded-md px-2 py-2 tex
 /** A listing of the current user with the actions on it. */
 export const ListingCard = ({ item }: { item: Item }) => {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
-  const { mutate: togglePublication, isPending, error } = useToggleItemPublication();
-  const PublicationIcon = item.is_published ? Archive : Upload;
+  const { mutate: changePublication, isPending, error } = useItemPublication(item.id);
+  // The owner can also change their mind while the listing is being checked.
+  const isActive = item.is_published || !!item.check;
+  const PublicationIcon = isActive ? Archive : Upload;
 
   return (
     <article className="relative border rounded-[30px] p-4 hover:border-purple-main transition-colors">
@@ -58,11 +62,11 @@ export const ListingCard = ({ item }: { item: Item }) => {
                 <MenuItem>
                   <button
                     type="button"
-                    onClick={() => togglePublication(item.id)}
+                    onClick={() => changePublication(isActive ? 'unpublish' : 'publish')}
                     className={MENU_ITEM_STYLE}
                   >
                     <PublicationIcon className="h-4 w-4" />
-                    {item.is_published ? 'Unpublish' : 'Publish'}
+                    {isActive ? 'Unpublish' : 'Publish'}
                   </button>
                 </MenuItem>
                 <MenuItem>
@@ -76,17 +80,12 @@ export const ListingCard = ({ item }: { item: Item }) => {
           </div>
           <div className="flex items-center justify-between mt-1">
             <p className="font-semibold text-gray-800">{formatPrice(item.price_per_day)} / day</p>
-            <span
-              className={`rounded-full text-sm px-2 py-0.5 ${
-                item.is_published ? 'bg-green-light/20 text-green-dark' : 'bg-gray-100 text-gray-500'
-              }`}
-            >
-              {item.is_published ? 'Published' : 'Unpublished'}
-            </span>
+            <ListingStatusBadge item={item} />
           </div>
           <p className="mt-2 text-xs text-gray-500">{formatCount(item.views, 'view')}</p>
         </div>
       </div>
+      <CheckNotice item={item} withEditLink className="mt-4" />
       <ErrorMessage error={error} className="mt-4" />
       {isCalendarOpen && <BlockedDatesModal item={item} onClose={() => setIsCalendarOpen(false)} />}
     </article>

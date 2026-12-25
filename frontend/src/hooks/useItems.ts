@@ -59,6 +59,12 @@ export const usePublicItems = (filters: ItemFilters, { enabled, isSearch }: Publ
     enabled,
   });
 
+const CHECK_POLLING_INTERVAL = 2000;
+
+/** A check takes a few seconds, its result appears without reloading the page. */
+const getPollingInterval = (items: Item[] | undefined) =>
+  items?.some(item => item.check?.status === 'checking') ? CHECK_POLLING_INTERVAL : false;
+
 /** A listing by id. Hidden listings are available only to their owner. */
 export const useItem = (id: number) =>
   useQuery({
@@ -69,6 +75,7 @@ export const useItem = (id: number) =>
       return item?.id === id ? item : undefined;
     },
     enabled: Number.isInteger(id),
+    refetchInterval: ({ state }) => getPollingInterval(state.data && [state.data]),
   });
 
 /** Counts a visit to the page of a listing. The visits of the owner do not count. */
@@ -86,6 +93,7 @@ export const useMyItems = () => {
     queryKey: itemKeys.mine,
     queryFn: async () => (await api.get<Item[]>('/items/')).data,
     enabled: !!user,
+    refetchInterval: ({ state }) => getPollingInterval(state.data),
   });
 };
 
@@ -116,10 +124,12 @@ interface ItemUpdate {
   id: number;
   data: FormData;
   photos: ItemPhotoChanges;
+  /** A changed listing is hidden, so it has to be published again. The server checks it only if it has changed. */
+  publish?: boolean;
 }
 
 /** Old photos are deleted last, so a failure halfway does not leave the listing without photos. */
-export async function saveItemChanges({ id, data, photos }: ItemUpdate) {
+export async function saveItemChanges({ id, data, photos, publish }: ItemUpdate) {
   const deletePhotos = (ids: number[]) =>
     Promise.all(ids.map(photoId => api.delete(`/items/${id}/images/${photoId}/`)));
 
@@ -144,6 +154,7 @@ export async function saveItemChanges({ id, data, photos }: ItemUpdate) {
     await api.patch(`/items/${id}/images/reorder/`, { ordered_ids: orderedIds });
   }
   await deletePhotos(photos.removedIds.slice(excess));
+  if (publish) return (await api.post<Item>(`/items/${id}/publish/`)).data;
   return (await api.get<Item>(`/items/${id}/`)).data;
 }
 
@@ -157,10 +168,12 @@ export const useUpdateItem = () => {
   });
 };
 
-export const useToggleItemPublication = () => {
+export type PublicationAction = 'publish' | 'unpublish' | 'ask_a_person';
+
+export const useItemPublication = (id: number) => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (id: number) => (await api.patch<Item>(`/items/${id}/toggle_publish/`)).data,
+    mutationFn: async (action: PublicationAction) => (await api.post<Item>(`/items/${id}/${action}/`)).data,
     onSuccess: item => updateCachedItem(queryClient, item),
   });
 };

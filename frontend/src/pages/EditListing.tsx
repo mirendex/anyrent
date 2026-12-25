@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { CheckNotice } from '../components/listings/CheckNotice';
 import { ListingForm } from '../components/listings/ListingForm';
 import {
   getItemFormValues,
@@ -39,11 +40,14 @@ const EditListingForm = ({ item }: { item: Item }) => {
   const navigate = useNavigate();
   const { mutate: updateItem, isPending, error } = useUpdateItem();
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
+  // Remembered from the beginning: if saving fails halfway, the listing is already hidden at the next attempt.
+  const [publish] = useState(item.is_published || !!item.check);
 
   const handleSubmit = async (values: ListingFormValues) => {
     const photos = await getPhotoChanges(item.images, values.images);
     updateItem(
-      { id: item.id, data: toListingFormData(values), photos },
+      // A listing that the owner has hidden stays hidden.
+      { id: item.id, data: toListingFormData(values), photos, publish },
       { onSuccess: () => navigate(MY_LISTINGS_PATH) },
     );
   };
@@ -60,6 +64,7 @@ const EditListingForm = ({ item }: { item: Item }) => {
         </Link>
         <h1 className="text-xl font-bold truncate">Edit: {item.name}</h1>
       </div>
+      <CheckNotice item={item} className="mb-6" />
       <ListingForm
         defaultValues={getItemFormValues(item)}
         submitLabel="Save changes"

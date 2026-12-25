@@ -4,6 +4,7 @@ import {
   Calendar,
   CheckCheck,
   CheckCircle,
+  ClipboardCheck,
   Clock,
   MessageCircle,
   Star,
@@ -27,6 +28,7 @@ const ICONS: Record<NotificationType, { icon: LucideIcon; color: string }> = {
   booking_completed: { icon: CheckCheck, color: 'text-green-main' },
   booking_expired: { icon: Clock, color: 'text-gray-500' },
   review: { icon: Star, color: 'text-amber-500' },
+  listing: { icon: ClipboardCheck, color: 'text-purple-main' },
   system: { icon: Bell, color: 'text-gray-500' },
 };
 

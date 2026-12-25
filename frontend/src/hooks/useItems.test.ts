@@ -46,3 +46,13 @@ it('only as many photos as needed are deleted first when there is no room for th
     'get ',
   ]);
 });
+
+it('a listing that was public is published again after all the changes', async () => {
+  await saveItemChanges({
+    id: 1,
+    data: new FormData(),
+    photos: { added: [], removedIds: [5], order: [6] },
+    publish: true,
+  });
+  expect(requests).toEqual(['patch ', 'patch images/reorder/', 'delete images/5/', 'post publish/']);
+});

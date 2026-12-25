@@ -79,6 +79,15 @@ export interface ApiDateRange {
   end_date: string;
 }
 
+/** The check that a listing has to pass before it becomes public. */
+export interface ListingCheck {
+  status: 'checking' | 'needs_changes' | 'in_review';
+  findings: { type: string; title: string; detail: string }[];
+  /** Message of the moderator. */
+  note: string;
+  can_ask_a_person: boolean;
+}
+
 export interface Item {
   id: number;
   owner: number;
@@ -99,6 +108,8 @@ export interface Item {
   is_published: boolean;
   images: ItemImage[];
   owner_unavailable_periods: ApiDateRange[];
+  /** Only the owner gets it. Null when the listing is public or nobody asked to publish it. */
+  check?: ListingCheck | null;
   booking_requests_info: (ApiDateRange & { id: number; status: 'pending' | 'approved' })[];
 }
 
@@ -199,6 +210,7 @@ export type NotificationType =
   | 'booking_completed'
   | 'booking_expired'
   | 'review'
+  | 'listing'
   | 'system';
 
 export interface Notification {

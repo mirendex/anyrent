@@ -8,18 +8,22 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { ErrorState } from '../../components/ui/ErrorState';
 import { useMyItems } from '../../hooks/useItems';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import type { Item } from '../../types';
+
+/** Public now or as soon as the check is over. */
+const isActive = (item: Item) => item.is_published || !!item.check;
 
 const TABS = [
   {
-    label: 'Published',
+    label: 'Active',
     icon: CheckCircle,
-    isPublished: true,
-    emptyTitle: 'You have no published listings.',
+    isActive: true,
+    emptyTitle: 'You have no active listings.',
   },
   {
     label: 'Unpublished',
     icon: Archive,
-    isPublished: false,
+    isActive: false,
     emptyTitle: 'You have no unpublished listings.',
   },
 ];
@@ -28,7 +32,10 @@ const Listings = ({ tab }: { tab: (typeof TABS)[number] }) => {
   const { data: items, error, refetch } = useMyItems();
 
   if (items) {
-    const visibleItems = items.filter(item => item.is_published === tab.isPublished);
+    const visibleItems = items
+      .filter(item => isActive(item) === tab.isActive)
+      // The ones that wait for something come first, the rest keep their order.
+      .sort((a, b) => Number(!!b.check) - Number(!!a.check));
     return visibleItems.length > 0 ? (
       visibleItems.map(item => <ListingCard key={item.id} item={item} />)
     ) : (

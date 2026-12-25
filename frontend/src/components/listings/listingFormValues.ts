@@ -11,7 +11,7 @@ export type Photo = { id: number; url: string | null } | { id: string; file: Fil
 export const listingSchema = z
   .object({
     name: z.string().trim().min(1, 'Enter a title').max(100, 'Up to 100 characters'),
-    description: z.string().trim().min(1, 'Enter a description'),
+    description: z.string().trim().min(1, 'Enter a description').max(5000, 'Up to 5,000 characters'),
     images: z
       .array(z.custom<Photo>())
       .min(1, 'Add at least one photo')
