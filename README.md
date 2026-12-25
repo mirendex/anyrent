@@ -102,13 +102,13 @@ The screenshots show the demo data from `seed_demo`. The photos of the items are
 | **AI** | Claude API: vision and structured outputs, with an evaluation on 72 labelled listings |
 | **Frontend** | React 19, TypeScript, Vite, TanStack Query, Zustand, Tailwind CSS, PWA |
 | **Deployment** | Docker Compose, nginx |
-| **Checks** | GitHub Actions: Ruff, ESLint, 198 backend and 94 frontend tests, a full start in Docker |
+| **Checks** | GitHub Actions: Ruff, ESLint, 199 backend and 94 frontend tests, a full start in Docker |
 
 ### Decisions worth knowing
 
-- **No double bookings.** Bookings of one listing are created under a row lock, so two people cannot get the same dates.
-- **No lost or repeated messages.** A chat message carries an id made by the client. If the socket does not confirm it, the client repeats it over HTTP, and the server does not save it twice.
-- **Private files stay private.** The API gives the participants of a chat a signed link, and nginx sends the file only after Django has checked it.
+- **No double bookings.** Several people can ask for the same dates, and the owner's approval decides who gets them. Every approval locks the listing and checks its dates again, so even two approvals at the same moment cannot give the same days to two people. A test runs exactly that.
+- **Chat on a bad connection.** A text message carries an id made by the client. If the socket does not confirm it in 10 seconds, the client repeats it over HTTP, and the server does not save it twice. A message that still fails, or a file, shows an error and can be sent again by hand while the chat is open.
+- **Private files stay private.** The API gives the participants of a chat a signed link that works for a day or two, and nginx sends the file only after Django has checked it. Anyone who gets the link in that time can open the file.
 - **Sessions can be revoked.** The refresh token is in an HttpOnly cookie, the access token only in memory. Refresh tokens rotate and are revoked when the password changes.
 - **Fair prices.** With a weekly discount, six days cost at most as much as a week.
 - **Search engines see a full page.** Django puts meta tags, JSON-LD and the first data of the page into `index.html` of the single-page app.
@@ -261,6 +261,8 @@ GitHub Actions runs the same checks on every push to `main` and also starts the 
 - Chats, bookings and reviews are loaded without pagination.
 - Moderators have to look into the queue themselves, there are no notifications for them. Messages in chats are not checked.
 - People who already have a listing in favorites, a chat or a booking see its current title and photos even while it is hidden.
+- The booking rules are in the application code, not in the database. An administrator who edits a booking in the admin goes past them.
+- A chat message that was not sent yet is gone if you leave the chat.
 - A rental day starts at the same moment in all cities, `TIME_ZONE` in `.env` decides when.
 - Prices are whole US dollars. The currency is set in `backend/core/text.py` and `frontend/src/utils/rentalPrice.ts`.
 - Payments are out of scope: the owner and the renter settle directly.
